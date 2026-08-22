@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import "./App.css";
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -85,16 +86,16 @@ function App() {
   };
 
   return (
-    <div>
+    <div className="app">
       <h1>Task Manager</h1>
 
-      {/* Add Task */}
-      <form onSubmit={addTask}>
+      <form onSubmit={addTask} className="task-form">
         <input
           type="text"
           placeholder="Task title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
+          required
         />
 
         <input
@@ -102,32 +103,46 @@ function App() {
           placeholder="Task description"
           value={description}
           onChange={(e) => setDescription(e.target.value)}
+          required
         />
 
         <button type="submit">Add Task</button>
       </form>
 
-      <hr />
+      <h2>My Tasks</h2>
 
-      <h2>Tasks</h2>
+      <div className="task-list">
+        {tasks.map((task) => (
+          <div className="task-card" key={task.id}>
+            <div className="task-content">
+              <h3>{task.title}</h3>
 
-      {tasks.map((task) => (
-        <div key={task.id}>
-          <h3>{task.title}</h3>
+              <p>{task.description}</p>
 
-          <p>{task.description}</p>
+              <span
+                className={
+                  task.completed ? "status completed" : "status pending"
+                }
+              >
+                {task.completed ? "Completed" : "Pending"}
+              </span>
+            </div>
 
-          <p>Status: {task.completed ? "Completed" : "Pending"}</p>
+            <div className="task-actions">
+              <button onClick={() => updateTask(task)}>
+                {task.completed ? "Mark Pending" : "Mark Complete"}
+              </button>
 
-          <button onClick={() => updateTask(task)}>
-            {task.completed ? "Mark Pending" : "Mark Complete"}
-          </button>
-
-          <button onClick={() => deleteTask(task.id)}>Delete</button>
-
-          <hr />
-        </div>
-      ))}
+              <button
+                className="delete-btn"
+                onClick={() => deleteTask(task.id)}
+              >
+                Delete
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
