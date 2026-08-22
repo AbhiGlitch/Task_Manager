@@ -1,29 +1,29 @@
 import { useEffect, useState } from "react";
-import "./App.css";
 
 function App() {
   const [tasks, setTasks] = useState([]);
   const [title, setTitle] = useState("");
-  const [editId, setEditId] = useState(null);
-  const [editTitle, setEditTitle] = useState("");
-  const [filter, setFilter] = useState("all");
+  const [description, setDescription] = useState("");
 
+  // GET - Fetch all tasks
   const fetchTasks = () => {
     fetch("http://127.0.0.1:8000/api/tasks/")
       .then((response) => response.json())
-      .then((data) => setTasks(data))
-      .catch((error) => console.log(error));
+      .then((data) => {
+        setTasks(data);
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+      });
   };
 
   useEffect(() => {
     fetchTasks();
   }, []);
 
-  const addTask = () => {
-    if (title.trim() === "") {
-      alert("Please enter a task");
-      return;
-    }
+  // POST - Add task
+  const addTask = (e) => {
+    e.preventDefault();
 
     fetch("http://127.0.0.1:8000/api/tasks/", {
       method: "POST",
@@ -32,27 +32,23 @@ function App() {
       },
       body: JSON.stringify({
         title: title,
-        description: "",
+        description: description,
         completed: false,
       }),
     })
       .then((response) => response.json())
       .then(() => {
         setTitle("");
+        setDescription("");
         fetchTasks();
       })
-      .catch((error) => console.log(error));
+      .catch((error) => {
+        console.error("Error:", error);
+      });
   };
 
-  const deleteTask = (id) => {
-    fetch(`http://127.0.0.1:8000/api/tasks/${id}/`, {
-      method: "DELETE",
-    })
-      .then(() => fetchTasks())
-      .catch((error) => console.log(error));
-  };
-
-  const toggleComplete = (task) => {
+  // PUT - Update task
+  const updateTask = (task) => {
     fetch(`http://127.0.0.1:8000/api/tasks/${task.id}/`, {
       method: "PUT",
       headers: {
@@ -65,128 +61,73 @@ function App() {
       }),
     })
       .then((response) => response.json())
-      .then(() => fetchTasks())
-      .catch((error) => console.log(error));
-  };
-
-  const startEdit = (task) => {
-    setEditId(task.id);
-    setEditTitle(task.title);
-  };
-
-  const saveEdit = (task) => {
-    if (editTitle.trim() === "") {
-      alert("Task title cannot be empty");
-      return;
-    }
-
-    fetch(`http://127.0.0.1:8000/api/tasks/${task.id}/`, {
-      method: "PUT",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        title: editTitle,
-        description: task.description,
-        completed: task.completed,
-      }),
-    })
-      .then((response) => response.json())
       .then(() => {
-        setEditId(null);
-        setEditTitle("");
         fetchTasks();
       })
-      .catch((error) => console.log(error));
+      .catch((error) => {
+        console.error("Error:", error);
+      });
   };
 
-  const filteredTasks = tasks.filter((task) => {
-    if (filter === "pending") {
-      return !task.completed;
-    }
-
-    if (filter === "completed") {
-      return task.completed;
-    }
-
-    return true;
-  });
-
-  // Task counts
-  const totalTasks = tasks.length;
-
-  const completedTasks = tasks.filter((task) => task.completed).length;
-
-  const pendingTasks = tasks.filter((task) => !task.completed).length;
+  // DELETE - Delete task
+  const deleteTask = (id) => {
+    fetch(`http://127.0.0.1:8000/api/tasks/${id}/delete/`, {
+      method: "DELETE",
+    })
+      .then((response) => {
+        if (response.ok) {
+          fetchTasks();
+        }
+      })
+      .catch((error) => {
+        console.error("Error:", error);
+      });
+  };
 
   return (
-    <div className="container">
+    <div>
       <h1>Task Manager</h1>
 
       {/* Add Task */}
-      <div className="task-form">
+      <form onSubmit={addTask}>
         <input
           type="text"
-          placeholder="Enter a task..."
+          placeholder="Task title"
           value={title}
           onChange={(e) => setTitle(e.target.value)}
         />
 
-        <button onClick={addTask}>Add Task</button>
-      </div>
+        <input
+          type="text"
+          placeholder="Task description"
+          value={description}
+          onChange={(e) => setDescription(e.target.value)}
+        />
 
-      {/* Task Counter */}
-      <div className="task-stats">
-        <span>Total: {totalTasks}</span>
-        <span>Pending: {pendingTasks}</span>
-        <span>Completed: {completedTasks}</span>
-      </div>
+        <button type="submit">Add Task</button>
+      </form>
 
-      {/* Filters */}
-      <div className="filters">
-        <button onClick={() => setFilter("all")}>All</button>
+      <hr />
 
-        <button onClick={() => setFilter("pending")}>Pending</button>
+      <h2>Tasks</h2>
 
-        <button onClick={() => setFilter("completed")}>Completed</button>
-      </div>
+      {tasks.map((task) => (
+        <div key={task.id}>
+          <h3>{task.title}</h3>
 
-      {/* Task List */}
-      <div className="task-list">
-        {filteredTasks.map((task) => (
-          <div className="task" key={task.id}>
-            {editId === task.id ? (
-              <input
-                type="text"
-                value={editTitle}
-                onChange={(e) => setEditTitle(e.target.value)}
-              />
-            ) : (
-              <span
-                style={{
-                  textDecoration: task.completed ? "line-through" : "none",
-                }}
-              >
-                {task.title}
-              </span>
-            )}
+          <p>{task.description}</p>
 
-            <div>
-              {editId === task.id ? (
-                <button onClick={() => saveEdit(task)}>Save</button>
-              ) : (
-                <button onClick={() => startEdit(task)}>Edit</button>
-              )}
+          <p>Status: {task.completed ? "Completed" : "Pending"}</p>
 
-              <button onClick={() => toggleComplete(task)}>
-                {task.completed ? "Undo" : "Complete"}
-              </button>
+          <button onClick={() => updateTask(task)}>
+            {task.completed ? "Mark Pending" : "Mark Complete"}
+          </button>
 
-              <button onClick={() => deleteTask(task.id)}>Delete</button>
-            </div>
-          </div>
-        ))}
-      </div>
+          <button onClick={() => deleteTask(task.id)}>Delete</button>
+
+          <hr />
+        </div>
+      ))}
     </div>
   );
 }
