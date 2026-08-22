@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import "./App.css";
 
-const API_URL = "http://127.0.0.1:8000/api/tasks/";
+// Live Django backend
+const API_URL = `${import.meta.env.VITE_API_URL}/api/tasks/`;
 
 function App() {
   const [tasks, setTasks] = useState([]);
@@ -206,14 +207,10 @@ function App() {
 
   return (
     <div className="app">
-      {/* =========================
-          PAGE TITLE
-      ========================= */}
+      {/* PAGE TITLE */}
       <h1>Task Manager</h1>
 
-      {/* =========================
-          ADD TASK FORM
-      ========================= */}
+      {/* ADD TASK FORM */}
       <form onSubmit={addTask} className="task-form">
         <input
           type="text"
@@ -234,9 +231,7 @@ function App() {
         <button type="submit">Add Task</button>
       </form>
 
-      {/* =========================
-          EDIT TASK FORM
-      ========================= */}
+      {/* EDIT TASK FORM */}
       {editingTask && (
         <div className="edit-form">
           <h2>Edit Task</h2>
@@ -267,9 +262,7 @@ function App() {
         </div>
       )}
 
-      {/* =========================
-          TASK HEADER
-      ========================= */}
+      {/* TASK HEADER */}
       <div className="task-header">
         <h2>My Tasks</h2>
 
@@ -300,9 +293,7 @@ function App() {
         </div>
       </div>
 
-      {/* =========================
-          SEARCH
-      ========================= */}
+      {/* SEARCH */}
       <div className="search-box">
         <input
           type="text"
@@ -312,9 +303,7 @@ function App() {
         />
       </div>
 
-      {/* =========================
-          TASK LIST
-      ========================= */}
+      {/* TASK LIST */}
       <div className="task-list">
         {filteredTasks.length === 0 ? (
           <div className="no-tasks">
@@ -337,9 +326,7 @@ function App() {
                 </span>
               </div>
 
-              {/* =========================
-                  TASK ACTIONS
-              ========================= */}
+              {/* TASK ACTIONS */}
               <div className="task-actions">
                 <button
                   type="button"
