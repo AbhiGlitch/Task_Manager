@@ -1,8 +1,16 @@
+/* =========================
+   RESET
+========================= */
+
 * {
   box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
+
+/* =========================
+   BODY
+========================= */
 
 body {
   font-family: Arial, sans-serif;
@@ -10,12 +18,20 @@ body {
   color: #1f2937;
 }
 
+/* =========================
+   APP
+========================= */
+
 .app {
   width: 90%;
   max-width: 900px;
   margin: auto;
   padding-bottom: 40px;
 }
+
+/* =========================
+   TITLE
+========================= */
 
 h1 {
   text-align: center;
@@ -25,10 +41,12 @@ h1 {
 }
 
 h2 {
-  margin: 30px 0 15px;
+  margin: 0;
 }
 
-/* Form */
+/* =========================
+   ADD TASK FORM
+========================= */
 
 .task-form {
   display: flex;
@@ -57,7 +75,112 @@ h2 {
   color: white;
 }
 
-/* Task list */
+/* =========================
+   EDIT FORM
+========================= */
+
+.edit-form {
+  background: white;
+  padding: 20px;
+  margin-top: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.edit-form h2 {
+  margin-bottom: 15px;
+  color: #2563eb;
+}
+
+.edit-form input {
+  width: 100%;
+  padding: 13px;
+  margin-bottom: 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+}
+
+.edit-form input:focus {
+  border-color: #2563eb;
+}
+
+.edit-actions {
+  display: flex;
+  gap: 10px;
+}
+
+.edit-actions button {
+  background: #2563eb;
+  color: white;
+}
+
+.edit-actions .cancel-btn {
+  background: #6b7280;
+}
+
+/* =========================
+   TASK HEADER
+========================= */
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 30px 0 15px;
+}
+
+/* =========================
+   FILTERS
+========================= */
+
+.filters {
+  display: flex;
+  gap: 8px;
+}
+
+.filters button {
+  background: white;
+  color: #2563eb;
+  border: 1px solid #2563eb;
+}
+
+.filters button:hover {
+  background: #2563eb;
+  color: white;
+}
+
+.filters .active-filter {
+  background: #2563eb;
+  color: white;
+}
+
+/* =========================
+   SEARCH
+========================= */
+
+.search-box {
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  outline: none;
+  font-size: 15px;
+  background: white;
+}
+
+.search-box input:focus {
+  border-color: #2563eb;
+}
+
+/* =========================
+   TASK LIST
+========================= */
 
 .task-list {
   display: flex;
@@ -65,7 +188,9 @@ h2 {
   gap: 15px;
 }
 
-/* Task card */
+/* =========================
+   TASK CARD
+========================= */
 
 .task-card {
   background: white;
@@ -84,6 +209,14 @@ h2 {
   transform: translateY(-2px);
 }
 
+/* =========================
+   TASK CONTENT
+========================= */
+
+.task-content {
+  flex: 1;
+}
+
 .task-content h3 {
   font-size: 20px;
   margin-bottom: 7px;
@@ -94,7 +227,9 @@ h2 {
   margin-bottom: 10px;
 }
 
-/* Status */
+/* =========================
+   STATUS
+========================= */
 
 .status {
   display: inline-block;
@@ -104,22 +239,19 @@ h2 {
   font-weight: bold;
 }
 
-.completed {
+.status.completed {
   background: #d1fae5;
   color: #047857;
 }
 
-.pending {
+.status.pending {
   background: #fef3c7;
   color: #b45309;
 }
 
-/* Buttons */
-
-.task-actions {
-  display: flex;
-  gap: 8px;
-}
+/* =========================
+   BUTTONS
+========================= */
 
 button {
   border: none;
@@ -129,24 +261,80 @@ button {
   font-weight: bold;
 }
 
+button:hover {
+  opacity: 0.85;
+}
+
+/* =========================
+   TASK ACTIONS
+========================= */
+
+.task-actions {
+  display: flex;
+  gap: 8px;
+  margin-left: 20px;
+}
+
 .task-actions button {
   background: #10b981;
   color: white;
 }
 
+/* Edit */
+
+.task-actions .edit-btn {
+  background: #f59e0b;
+  color: white;
+}
+
+/* Delete */
+
 .task-actions .delete-btn {
   background: #ef4444;
+  color: white;
 }
 
-button:hover {
-  opacity: 0.85;
+/* =========================
+   NO TASKS
+========================= */
+
+.no-tasks {
+  background: white;
+  padding: 30px;
+  text-align: center;
+  border-radius: 12px;
+  color: #6b7280;
 }
 
-/* Mobile */
+/* =========================
+   MOBILE
+========================= */
 
 @media (max-width: 650px) {
+  .app {
+    width: 94%;
+  }
+
+  h1 {
+    font-size: 32px;
+  }
+
   .task-form {
     flex-direction: column;
+  }
+
+  .task-header {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 15px;
+  }
+
+  .filters {
+    width: 100%;
+  }
+
+  .filters button {
+    flex: 1;
   }
 
   .task-card {
@@ -157,9 +345,18 @@ button:hover {
 
   .task-actions {
     width: 100%;
+    margin-left: 0;
   }
 
   .task-actions button {
     flex: 1;
+  }
+
+  .edit-actions {
+    flex-direction: column;
+  }
+
+  .edit-actions button {
+    width: 100%;
   }
 }
