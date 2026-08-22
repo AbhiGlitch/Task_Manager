@@ -154,6 +154,6 @@ MAILERS = {
 }
 
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:5173",
+    "https://task-manager-1-disj.onrender.com",
 ]
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
